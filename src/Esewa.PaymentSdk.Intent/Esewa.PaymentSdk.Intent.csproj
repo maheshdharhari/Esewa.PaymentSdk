@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>eSewa mobile deep link intent routing and web fallback generator.</Description>
+    <PackageId>Esewa.PaymentSdk.Intent</PackageId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Esewa.PaymentSdk.Core\Esewa.PaymentSdk.Core.csproj" />
+    <ProjectReference Include="..\Esewa.PaymentSdk.EPay\Esewa.PaymentSdk.EPay.csproj" />
+  </ItemGroup>
+
+</Project>

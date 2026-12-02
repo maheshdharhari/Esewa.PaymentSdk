@@ -1,0 +1,20 @@
+<Project>
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    
+    <!-- Package Information -->
+    <Authors>Esewa Payment SDK Contributors</Authors>
+    <Company>Open Source</Company>
+    <Product>Esewa Payment SDK for .NET</Product>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://developer.esewa.com.np</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/esewa/esewa-dotnet-sdk</RepositoryUrl>
+    <PackageTags>esewa;payment;nepal;epay;fintech;sdk</PackageTags>
+    <Version>1.0.0</Version>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);1591</NoWarn>
+  </PropertyGroup>
+</Project>
