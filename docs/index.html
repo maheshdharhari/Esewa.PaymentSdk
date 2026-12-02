@@ -133,7 +133,9 @@
       <section id="installation">
         <h2>Installation</h2>
         <p>Install the ASP.NET Core meta-package (or individual modular packages) via the .NET CLI:</p>
-        <pre><code># Full ASP.NET Core integration
+        <div class="code-wrap">
+          <div class="code-header"><span>.NET CLI</span></div>
+          <pre><code># Full ASP.NET Core integration
 dotnet add package Esewa.PaymentSdk.AspNetCore
 
 # Or install individual packages as needed
@@ -141,12 +143,15 @@ dotnet add package Esewa.PaymentSdk.Core
 dotnet add package Esewa.PaymentSdk.EPay
 dotnet add package Esewa.PaymentSdk.Intent
 dotnet add package Esewa.PaymentSdk.Token</code></pre>
+        </div>
       </section>
 
       <section id="quickstart">
         <h2>Quick Start &amp; Configuration</h2>
         <h3>1. Configuration (<code>appsettings.json</code>)</h3>
-        <pre><code>{
+        <div class="code-wrap">
+          <div class="code-header"><span>JSON — appsettings.json</span></div>
+          <pre><code>{
   "Esewa": {
     "Environment": "Sandbox",
     "ProductCode": "EPAYTEST",
@@ -157,9 +162,12 @@ dotnet add package Esewa.PaymentSdk.Token</code></pre>
     "MaxRetryCount": 3
   }
 }</code></pre>
+        </div>
 
         <h3>2. Register Services &amp; Map Endpoints (<code>Program.cs</code>)</h3>
-        <pre><code>using Esewa.PaymentSdk.AspNetCore;
+        <div class="code-wrap">
+          <div class="code-header"><span>C# — Program.cs</span></div>
+          <pre><code>using Esewa.PaymentSdk.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -180,12 +188,15 @@ app.MapEsewaPaymentEndpoints("/api/payment/esewa", async (verification, httpCont
 });
 
 app.Run();</code></pre>
+        </div>
       </section>
 
       <section id="epay">
         <h2>ePay v2 Checkout &amp; Callback</h2>
         <p>Use <code>IEPayClient</code> to build a signed <code>EPayFormSubmission</code> for ePay v2, and decode/verify the Base64 callback payload returned by eSewa.</p>
-        <pre><code>var request = new EPayPaymentRequest
+        <div class="code-wrap">
+          <div class="code-header"><span>C# — ePay v2 Checkout</span></div>
+          <pre><code>var request = new EPayPaymentRequest
 {
     Amount = 100m,
     TaxAmount = 0m,
@@ -196,15 +207,19 @@ app.Run();</code></pre>
 
 EPayFormSubmission submission = ePayClient.BuildFormSubmission(request);
 // Render auto-submitting HTML form via EPayFormResult</code></pre>
+        </div>
       </section>
 
       <section id="verification">
         <h2>Server-to-Server Status Verification</h2>
         <p>Always confirm transaction completion server-to-server against eSewa's status check endpoint to prevent client-side tampering.</p>
-        <pre><code>EPayVerificationResult verification = await ePayClient.VerifyCallbackAsync(
+        <div class="code-wrap">
+          <div class="code-header"><span>C# — Status Verification</span></div>
+          <pre><code>EPayVerificationResult verification = await ePayClient.VerifyCallbackAsync(
     encodedData,
     expectedAmount,
     cancellationToken);</code></pre>
+        </div>
       </section>
 
       <section id="intent">
@@ -340,7 +355,11 @@ EPayFormSubmission submission = ePayClient.BuildFormSubmission(request);
       });
 
       // Copy buttons for code blocks
-      document.querySelectorAll('pre').forEach((pre) => {
+      document.querySelectorAll('.code-wrap').forEach((wrap) => {
+        const header = wrap.querySelector('.code-header');
+        const pre = wrap.querySelector('pre');
+        if (!header || !pre) return;
+
         const btn = document.createElement('button');
         btn.className = 'copy-btn';
         btn.type = 'button';
@@ -351,8 +370,7 @@ EPayFormSubmission submission = ePayClient.BuildFormSubmission(request);
           btn.textContent = 'Copied!';
           setTimeout(() => (btn.textContent = 'Copy'), 1500);
         });
-        pre.style.position = 'relative';
-        pre.appendChild(btn);
+        header.appendChild(btn);
       });
     })();
   </script>
