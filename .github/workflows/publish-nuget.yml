@@ -9,6 +9,9 @@ on:
 jobs:
   pack-and-publish:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     env:
       CI: true
 
@@ -43,5 +46,11 @@ jobs:
           dotnet pack src/Esewa.PaymentSdk.Token/Esewa.PaymentSdk.Token.csproj --no-build --configuration Release --output ./nupkgs
           dotnet pack src/Esewa.PaymentSdk.AspNetCore/Esewa.PaymentSdk.AspNetCore.csproj --no-build --configuration Release --output ./nupkgs
 
+      - name: NuGet Login (Trusted Publishing)
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: ${{ vars.NUGET_USER || 'maheshdharhari' }}
+
       - name: Push to NuGet
-        run: dotnet nuget push "./nupkgs/*.nupkg" --api-key ${{ secrets.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate
+        run: dotnet nuget push "./nupkgs/*.nupkg" --api-key ${{ steps.login.outputs.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate
