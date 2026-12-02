@@ -9,6 +9,9 @@
   --accent: #f59e0b;
   --accent-soft: rgba(245, 158, 11, 0.14);
   --code-bg: #0d111a;
+  --code-text: #e2e8f0;
+  --code-header-bg: rgba(255, 255, 255, 0.04);
+  --code-border: rgba(255, 255, 255, 0.08);
   --green: #34d399;
   --blue: #60a5fa;
   --purple: #c084fc;
@@ -25,7 +28,10 @@
   --muted: #475569;
   --accent: #d97706;
   --accent-soft: rgba(217, 119, 6, 0.12);
-  --code-bg: #0f172a;
+  --code-bg: #f1f5f9;
+  --code-text: #0f172a;
+  --code-header-bg: rgba(15, 23, 42, 0.04);
+  --code-border: var(--border);
   --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
 }
 
@@ -255,16 +261,16 @@ code {
   justify-content: space-between;
   align-items: center;
   padding: 7px 14px;
-  background: rgba(255, 255, 255, 0.04);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--code-header-bg);
+  border-bottom: 1px solid var(--code-border);
   font-size: 0.78rem;
-  color: #94a3b8;
+  color: var(--muted);
   font-weight: 600;
 }
 .copy-btn {
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  color: #cbd5e1;
+  border: 1px solid var(--border);
+  color: var(--muted);
   border-radius: 6px;
   padding: 2px 9px;
   font-size: 0.75rem;
@@ -280,7 +286,7 @@ pre {
   font-family: "Cascadia Code", Consolas, "Courier New", monospace;
   font-size: 0.87rem;
   line-height: 1.55;
-  color: #e2e8f0;
+  color: var(--code-text);
 }
 pre code {
   background: none;
