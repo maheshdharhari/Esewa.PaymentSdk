@@ -387,3 +387,7 @@ footer a { color: var(--accent); text-decoration: none; }
   pre { font-size: 0.8rem; padding: 12px; }
   th, td { padding: 8px 10px; font-size: 0.84rem; }
 }
+
+/* Theme-aware eSewa logo */
+[data-theme="dark"] .logo-light-theme { display: none; }
+[data-theme="light"] .logo-dark-theme { display: none; }
