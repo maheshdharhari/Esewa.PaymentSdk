@@ -3,6 +3,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![.NET](https://img.shields.io/badge/.NET-8.0%20%7C%2010.0-purple.svg)](https://dotnet.microsoft.com/)
 
+📖 **Documentation:** [Esewa.PaymentSdk — .NET Documentation (v1.0.0)](https://esewa.maheshyadav.com.np/)
+
 A modular, production-grade .NET class library and ASP.NET Core SDK for integrating **eSewa Payment Gateway** ([developer.esewa.com.np](https://developer.esewa.com.np/)), Nepal's leading digital wallet and payment service.
 
 Built strictly against official eSewa specifications with zero invented APIs, multi-targeting `.NET 8` and `.NET 10 LTS`, equipped with timing-attack resistant cryptography, automated idempotency tracking, resilient HTTP retry policies, sensitive logging sanitization, and comprehensive test coverage.
