@@ -407,3 +407,9 @@ summary.nav-group-title::after {
 .nav-group[open] > summary.nav-group-title::after {
   transform: rotate(90deg);
 }
+
+/* Theme-aware eSewa logo */
+.logo-light-theme { display: none; }
+.logo-dark-theme { display: inline-block; }
+html[data-theme="light"] .logo-light-theme { display: inline-block; }
+html[data-theme="light"] .logo-dark-theme { display: none; }
