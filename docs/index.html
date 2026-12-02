@@ -25,23 +25,37 @@
 
   <div class="layout">
     <aside class="sidebar" id="sidebar">
-      <div class="nav-group-title">Getting Started</div>
-      <a class="nav-link active" href="#overview">Overview &amp; Key Features</a>
-      <a class="nav-link" href="#packages">Packages</a>
-      <a class="nav-link" href="#installation">Installation</a>
-      <a class="nav-link" href="#quickstart">Quick Start &amp; Configuration</a>
+      <details class="nav-group" open>
+        <summary class="nav-group-title">Introduction</summary>
+        <a class="nav-link active" href="#overview">Overview &amp; Key Features</a>
+        <a class="nav-link" href="#packages">Packages &amp; Architecture</a>
+        <a class="nav-link" href="#installation">Installation</a>
+        <a class="nav-link" href="#quickstart">Quick Start</a>
+      </details>
 
-      <div class="nav-group-title">ePay v2 &amp; Payment Flows</div>
-      <a class="nav-link" href="#epay">ePay v2 Checkout &amp; Callback</a>
-      <a class="nav-link" href="#verification">Status Verification</a>
-      <a class="nav-link" href="#intent">Mobile Deep Linking (Intent)</a>
-      <a class="nav-link" href="#token">Partner Token Payments</a>
+      <details class="nav-group" open>
+        <summary class="nav-group-title">ePay (Web Integration)</summary>
+        <a class="nav-link" href="#epay">ePay v2 Checkout &amp; Callback</a>
+        <a class="nav-link" href="#verification">Status Check API</a>
+      </details>
 
-      <div class="nav-group-title">ASP.NET Core &amp; Security</div>
-      <a class="nav-link" href="#aspnetcore">ASP.NET Core Endpoints</a>
-      <a class="nav-link" href="#security">Cryptography, Idempotency &amp; Logs</a>
-      <a class="nav-link" href="#api">API Reference</a>
-      <a class="nav-link" href="#links">Links &amp; License</a>
+      <details class="nav-group" open>
+        <summary class="nav-group-title">Mobile Integration</summary>
+        <a class="nav-link" href="#intent">Intent Payment Flow</a>
+      </details>
+
+      <details class="nav-group" open>
+        <summary class="nav-group-title">Partner Token Payment</summary>
+        <a class="nav-link" href="#token">Token Inquiry &amp; Payment</a>
+      </details>
+
+      <details class="nav-group" open>
+        <summary class="nav-group-title">ASP.NET Core &amp; Security</summary>
+        <a class="nav-link" href="#aspnetcore">ASP.NET Core Endpoints</a>
+        <a class="nav-link" href="#security">Security &amp; Idempotency</a>
+        <a class="nav-link" href="#api">API Reference</a>
+        <a class="nav-link" href="#links">Links &amp; License</a>
+      </details>
     </aside>
 
     <main class="content">

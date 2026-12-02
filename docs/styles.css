@@ -387,3 +387,23 @@ footer a { color: var(--accent); text-decoration: none; }
   pre { font-size: 0.8rem; padding: 12px; }
   th, td { padding: 8px 10px; font-size: 0.84rem; }
 }
+
+/* Collapsible drawer menu groups */
+.nav-group { margin-bottom: 6px; }
+summary.nav-group-title {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+}
+summary.nav-group-title::-webkit-details-marker { display: none; }
+summary.nav-group-title::after {
+  content: "▸";
+  font-size: 0.75rem;
+  transition: transform 0.15s ease;
+}
+.nav-group[open] > summary.nav-group-title::after {
+  transform: rotate(90deg);
+}
