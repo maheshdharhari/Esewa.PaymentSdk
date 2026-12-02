@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Esewa.PaymentSdk — .NET Documentation (v1.0.0)</title>
+  <meta name="description" content="Official documentation for Esewa.PaymentSdk: modular, production-grade .NET SDK for eSewa Payment Gateway (ePay v2, Token, Mobile Intent, ASP.NET Core integration)." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#overview">
+      <span>Esewa.PaymentSdk Docs</span>
+      <span class="badges">
+        <span class="badge">v1.0.0</span>
+        <span class="badge">net8.0 · net10.0</span>
+      </span>
+    </a>
+    <div class="topbar-actions">
+      <input id="tocSearch" class="search-box" type="search" placeholder="Filter sections..." aria-label="Filter documentation sections" />
+      <button id="themeToggle" class="btn" type="button">Light Mode</button>
+      <button id="menuToggle" class="btn menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="nav-group-title">Getting Started</div>
+      <a class="nav-link active" href="#overview">Overview &amp; Key Features</a>
+      <a class="nav-link" href="#packages">Packages</a>
+      <a class="nav-link" href="#installation">Installation</a>
+      <a class="nav-link" href="#quickstart">Quick Start &amp; Configuration</a>
+
+      <div class="nav-group-title">ePay v2 &amp; Payment Flows</div>
+      <a class="nav-link" href="#epay">ePay v2 Checkout &amp; Callback</a>
+      <a class="nav-link" href="#verification">Status Verification</a>
+      <a class="nav-link" href="#intent">Mobile Deep Linking (Intent)</a>
+      <a class="nav-link" href="#token">Partner Token Payments</a>
+
+      <div class="nav-group-title">ASP.NET Core &amp; Security</div>
+      <a class="nav-link" href="#aspnetcore">ASP.NET Core Endpoints</a>
+      <a class="nav-link" href="#security">Cryptography, Idempotency &amp; Logs</a>
+      <a class="nav-link" href="#api">API Reference</a>
+      <a class="nav-link" href="#links">Links &amp; License</a>
+    </aside>
+
+    <main class="content">
+      <section class="hero" id="overview">
+        <h1>Esewa.PaymentSdk for .NET</h1>
+        <p>
+          A modular, production-grade .NET class library and ASP.NET Core SDK for integrating the
+          <strong>eSewa Payment Gateway</strong>—built strictly against official eSewa specifications with
+          timing-attack resistant HMAC-SHA256 cryptography, automated idempotency tracking, resilient HTTP retry policies,
+          and sensitive log sanitization.
+        </p>
+        <div class="grid-cards">
+          <div class="card">
+            <h4>ePay v2 Checkout &amp; Status</h4>
+            <p>Build signed ePay v2 checkout forms, decode Base64 callbacks, and verify status server-to-server.</p>
+          </div>
+          <div class="card">
+            <h4>Constant-Time Cryptography</h4>
+            <p><code>HmacSha256SignatureService</code> signs payloads and verifies signatures in constant time.</p>
+          </div>
+          <div class="card">
+            <h4>Mobile Intent &amp; Token</h4>
+            <p>Dedicated <code>Esewa.PaymentSdk.Intent</code> (deep links) and <code>Esewa.PaymentSdk.Token</code> packages.</p>
+          </div>
+          <div class="card">
+            <h4>ASP.NET Core Ready</h4>
+            <p>Register with <code>AddEsewaPaymentSdk</code> and mount <code>MapEsewaPaymentEndpoints</code> in one line.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="packages">
+        <h2>Packages</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Package</th>
+              <th>Purpose</th>
+              <th>Target Frameworks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Esewa.PaymentSdk.Core</code></td>
+              <td>Cryptography (HMAC-SHA256), Options, Enums, Exceptions, Sanitization, Idempotency</td>
+              <td><code>net8.0</code>, <code>net10.0</code></td>
+            </tr>
+            <tr>
+              <td><code>Esewa.PaymentSdk.EPay</code></td>
+              <td>ePay v2 Checkout Form builder, Base64 Callback decoding, Server-to-Server status verification</td>
+              <td><code>net8.0</code>, <code>net10.0</code></td>
+            </tr>
+            <tr>
+              <td><code>Esewa.PaymentSdk.Intent</code></td>
+              <td>Mobile deep linking (<code>esewa://</code> and Android <code>intent://</code>) with web fallback</td>
+              <td><code>net8.0</code>, <code>net10.0</code></td>
+            </tr>
+            <tr>
+              <td><code>Esewa.PaymentSdk.Token</code></td>
+              <td>Partner Token inquiry and Token payment direct execution</td>
+              <td><code>net8.0</code>, <code>net10.0</code></td>
+            </tr>
+            <tr>
+              <td><code>Esewa.PaymentSdk.AspNetCore</code></td>
+              <td>Dependency injection, Minimal API endpoints, <code>EPayFormResult</code></td>
+              <td><code>net8.0</code>, <code>net10.0</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="installation">
+        <h2>Installation</h2>
+        <p>Install the ASP.NET Core meta-package (or individual modular packages) via the .NET CLI:</p>
+        <pre><code># Full ASP.NET Core integration
+dotnet add package Esewa.PaymentSdk.AspNetCore
+
+# Or install individual packages as needed
+dotnet add package Esewa.PaymentSdk.Core
+dotnet add package Esewa.PaymentSdk.EPay
+dotnet add package Esewa.PaymentSdk.Intent
+dotnet add package Esewa.PaymentSdk.Token</code></pre>
+      </section>
+
+      <section id="quickstart">
+        <h2>Quick Start &amp; Configuration</h2>
+        <h3>1. Configuration (<code>appsettings.json</code>)</h3>
+        <pre><code>{
+  "Esewa": {
+    "Environment": "Sandbox",
+    "ProductCode": "EPAYTEST",
+    "SecretKey": "8gBm/:&amp;EnhH.1/q",
+    "SuccessUrl": "https://yourdomain.com/api/payment/esewa/callback",
+    "FailureUrl": "https://yourdomain.com/api/payment/esewa/callback",
+    "TimeoutSeconds": 30,
+    "MaxRetryCount": 3
+  }
+}</code></pre>
+
+        <h3>2. Register Services &amp; Map Endpoints (<code>Program.cs</code>)</h3>
+        <pre><code>using Esewa.PaymentSdk.AspNetCore;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Register all eSewa SDK services and typed HTTP clients
+builder.Services.AddEsewaPaymentSdk(builder.Configuration);
+
+var app = builder.Build();
+
+// Map standardized eSewa endpoints (/checkout, /callback, /status, /intent)
+app.MapEsewaPaymentEndpoints("/api/payment/esewa", async (verification, httpContext) =>
+{
+    if (verification.IsSuccess)
+    {
+        string orderId = verification.TransactionUuid;
+        string refId = verification.TransactionCode;
+        // Fulfill order safely
+    }
+});
+
+app.Run();</code></pre>
+      </section>
+
+      <section id="epay">
+        <h2>ePay v2 Checkout &amp; Callback</h2>
+        <p>Use <code>IEPayClient</code> to build a signed <code>EPayFormSubmission</code> for ePay v2, and decode/verify the Base64 callback payload returned by eSewa.</p>
+        <pre><code>var request = new EPayPaymentRequest
+{
+    Amount = 100m,
+    TaxAmount = 0m,
+    ProductServiceCharge = 0m,
+    ProductDeliveryCharge = 0m,
+    TransactionUuid = "ORD-1001"
+};
+
+EPayFormSubmission submission = ePayClient.BuildFormSubmission(request);
+// Render auto-submitting HTML form via EPayFormResult</code></pre>
+      </section>
+
+      <section id="verification">
+        <h2>Server-to-Server Status Verification</h2>
+        <p>Always confirm transaction completion server-to-server against eSewa's status check endpoint to prevent client-side tampering.</p>
+        <pre><code>EPayVerificationResult verification = await ePayClient.VerifyCallbackAsync(
+    encodedData,
+    expectedAmount,
+    cancellationToken);</code></pre>
+      </section>
+
+      <section id="intent">
+        <h2>Mobile Deep Linking (Intent)</h2>
+        <p><code>Esewa.PaymentSdk.Intent</code> provides <code>IEsewaIntentService</code> to generate <code>esewa://</code> and Android <code>intent://</code> deep links with automatic web fallback.</p>
+      </section>
+
+      <section id="token">
+        <h2>Partner Token Payments</h2>
+        <p><code>Esewa.PaymentSdk.Token</code> provides <code>ITokenPaymentClient</code> for partner token inquiry and direct token payment execution.</p>
+      </section>
+
+      <section id="aspnetcore">
+        <h2>ASP.NET Core Endpoints</h2>
+        <p><code>MapEsewaPaymentEndpoints("/api/payment/esewa", ...)</code> exposes standardized Minimal API routes:</p>
+        <ul>
+          <li><code>/checkout</code> — Builds and returns an auto-submitting <code>EPayFormResult</code>.</li>
+          <li><code>/callback</code> — Decodes Base64 callback, verifies HMAC-SHA256 signature, and checks server status.</li>
+          <li><code>/status</code> — Queries eSewa transaction status directly.</li>
+          <li><code>/intent</code> — Generates mobile deep-link intent URLs.</li>
+        </ul>
+      </section>
+
+      <section id="security">
+        <h2>Cryptography, Idempotency &amp; Logs</h2>
+        <ul>
+          <li><code>HmacSha256SignatureService</code> — Signs ePay v2 payloads and performs constant-time signature verification.</li>
+          <li><code>IIdempotencyStore</code> — Tracks processed transactions to prevent duplicate fulfillment on repeated callbacks.</li>
+          <li><code>EsewaSanitizer</code> &amp; <code>EsewaLoggingDelegatingHandler</code> — Redacts secret keys and sensitive fields in HTTP logs.</li>
+        </ul>
+      </section>
+
+      <section id="api">
+        <h2>API Reference</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Package</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>IEsewaSignatureService</code></td>
+              <td><code>Esewa.PaymentSdk.Core</code></td>
+              <td>HMAC-SHA256 payload signing and constant-time verification.</td>
+            </tr>
+            <tr>
+              <td><code>EsewaOptions</code></td>
+              <td><code>Esewa.PaymentSdk.Core</code></td>
+              <td>Configuration options (<code>Environment</code>, <code>ProductCode</code>, <code>SecretKey</code>, URLs, timeouts).</td>
+            </tr>
+            <tr>
+              <td><code>IIdempotencyStore</code></td>
+              <td><code>Esewa.PaymentSdk.Core</code></td>
+              <td>Idempotency store for preventing duplicate order fulfillment.</td>
+            </tr>
+            <tr>
+              <td><code>IEPayClient</code></td>
+              <td><code>Esewa.PaymentSdk.EPay</code></td>
+              <td>ePay v2 form submission builder, callback decoder, and status verifier.</td>
+            </tr>
+            <tr>
+              <td><code>IEsewaIntentService</code></td>
+              <td><code>Esewa.PaymentSdk.Intent</code></td>
+              <td>Mobile deep-link generator for eSewa app &amp; Android intent URLs.</td>
+            </tr>
+            <tr>
+              <td><code>ITokenPaymentClient</code></td>
+              <td><code>Esewa.PaymentSdk.Token</code></td>
+              <td>Partner token inquiry and direct payment execution client.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="links">
+        <h2>Links &amp; License</h2>
+        <ul>
+          <li><strong>GitHub Repository:</strong> <a href="https://github.com/maheshdharhari/Esewa.PaymentSdk" target="_blank" rel="noopener">maheshdharhari/Esewa.PaymentSdk</a></li>
+          <li><strong>Official eSewa Docs:</strong> <a href="https://developer.esewa.com.np/" target="_blank" rel="noopener">developer.esewa.com.np</a></li>
+          <li><strong>License:</strong> MIT License</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const menuToggle = document.getElementById('menuToggle');
+      const sidebar = document.getElementById('sidebar');
+      const tocSearch = document.getElementById('tocSearch');
+      const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+
+      // Theme persistence
+      const savedTheme = localStorage.getItem('esewa-docs-theme') || 'dark';
+      root.setAttribute('data-theme', savedTheme);
+      themeToggle.textContent = savedTheme === 'dark' ? 'Light Mode' : 'Dark Mode';
+
+      themeToggle.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('esewa-docs-theme', next);
+        themeToggle.textContent = next === 'dark' ? 'Light Mode' : 'Dark Mode';
+      });
+
+      // Mobile menu toggle
+      menuToggle.addEventListener('click', () => {
+        const isOpen = sidebar.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      // Filter sidebar links
+      tocSearch.addEventListener('input', (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        navLinks.forEach((link) => {
+          link.style.display = link.textContent.toLowerCase().includes(q) ? '' : 'none';
+        });
+      });
+
+      // Active link on click
+      navLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          navLinks.forEach((l) => l.classList.remove('active'));
+          link.classList.add('active');
+          sidebar.classList.remove('open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Copy buttons for code blocks
+      document.querySelectorAll('pre').forEach((pre) => {
+        const btn = document.createElement('button');
+        btn.className = 'copy-btn';
+        btn.type = 'button';
+        btn.textContent = 'Copy';
+        btn.addEventListener('click', async () => {
+          const code = pre.querySelector('code')?.innerText || pre.innerText;
+          await navigator.clipboard.writeText(code);
+          btn.textContent = 'Copied!';
+          setTimeout(() => (btn.textContent = 'Copy'), 1500);
+        });
+        pre.style.position = 'relative';
+        pre.appendChild(btn);
+      });
+    })();
+  </script>
+</body>
+</html>
