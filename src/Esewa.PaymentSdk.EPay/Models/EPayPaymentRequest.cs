@@ -129,9 +129,11 @@ public class EPayPaymentRequest
         if (string.IsNullOrWhiteSpace(effectiveFailureUrl))
             throw new EsewaValidationException("Failure URL cannot be empty.");
 
-        if (!Uri.TryCreate(effectiveSuccessUrl, UriKind.Absolute, out _))
+        if (!Uri.TryCreate(effectiveSuccessUrl, UriKind.Absolute, out var successUri) ||
+            (successUri.Scheme != Uri.UriSchemeHttp && successUri.Scheme != Uri.UriSchemeHttps))
             throw new EsewaValidationException($"SuccessUrl must be an absolute URL (e.g. 'https://merchant.com/callback'). Received: '{effectiveSuccessUrl}'");
-        if (!Uri.TryCreate(effectiveFailureUrl, UriKind.Absolute, out _))
+        if (!Uri.TryCreate(effectiveFailureUrl, UriKind.Absolute, out var failureUri) ||
+            (failureUri.Scheme != Uri.UriSchemeHttp && failureUri.Scheme != Uri.UriSchemeHttps))
             throw new EsewaValidationException($"FailureUrl must be an absolute URL (e.g. 'https://merchant.com/callback'). Received: '{effectiveFailureUrl}'");
 
         string amountStr = Amount.ToString("0.##", CultureInfo.InvariantCulture);
