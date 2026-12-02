@@ -1,4 +1,4 @@
-# Esewa.PaymentSdk for .NET
+# <img src="docs/esewa-logo-dark.png" alt="Esewa.PaymentSdk Logo" height="36" align="center" /> Esewa.PaymentSdk for .NET
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![.NET](https://img.shields.io/badge/.NET-8.0%20%7C%2010.0-purple.svg)](https://dotnet.microsoft.com/)
