@@ -407,8 +407,7 @@ EPayFormSubmission submission = ePayClient.BuildFormSubmission(request);
         link.addEventListener('click', () => {
           navLinks.forEach((l) => l.classList.remove('active'));
           link.classList.add('active');
-          sidebar.classList.remove('open');
-          menuToggle.setAttribute('aria-expanded', 'false');
+          closeSidebar();
         });
       });
 
