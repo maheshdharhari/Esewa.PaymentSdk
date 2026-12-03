@@ -360,12 +360,14 @@ EPayFormSubmission submission = ePayClient.BuildFormSubmission(request);
       function closeSidebar() {
         sidebar.classList.remove('open');
         menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.textContent = '☰ Menu';
       }
 
       menuToggle.addEventListener('click', (e) => {
         e.stopPropagation();
         const isOpen = sidebar.classList.toggle('open');
         menuToggle.setAttribute('aria-expanded', String(isOpen));
+        menuToggle.textContent = isOpen ? '✕ Close' : '☰ Menu';
       });
 
       document.addEventListener('click', (e) => {
