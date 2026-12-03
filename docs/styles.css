@@ -145,15 +145,46 @@ body {
   overflow-y: auto;
   padding-right: 8px;
 }
+.sidebar-brand {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 10px 14px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text);
+}
 .nav-group-title {
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--muted);
-  margin: 18px 0 6px 10px;
+  margin: 18px 0 6px 0;
+  padding: 0 0 0 10px;
   font-weight: 700;
 }
-.nav-group-title:first-child { margin-top: 0; }
+.nav-group:first-of-type .nav-group-title { margin-top: 0; }
+.nav-group-title::before {
+  content: "▾";
+  font-size: 0.75rem;
+  line-height: 1;
+}
+.nav-group-title[aria-expanded="false"]::before {
+  content: "▸";
+}
+.nav-group-links.collapsed {
+  display: none;
+}
 .nav-link {
   display: block;
   padding: 6px 12px;
@@ -358,19 +389,21 @@ footer a { color: var(--accent); text-decoration: none; }
   .sidebar {
     display: none;
     position: fixed;
-    top: 62px;
-    left: 12px;
-    right: 12px;
-    max-height: calc(100vh - 78px);
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 280px;
+    max-width: 85vw;
+    max-height: 100vh;
     overflow-y: auto;
-    z-index: 45;
+    z-index: 60;
     background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 12px 14px;
+    border-right: 1px solid var(--border);
+    padding: 16px 14px;
     box-shadow: var(--shadow);
   }
   .sidebar.open { display: block; }
+  .sidebar-brand { display: flex; }
   .search-box { width: 170px; }
 }
 
@@ -379,12 +412,18 @@ footer a { color: var(--accent); text-decoration: none; }
   .brand { font-size: 1rem; }
   .topbar-actions {
     flex: 1 1 100%;
+    flex-wrap: wrap;
     justify-content: space-between;
+    gap: 6px;
   }
   .search-box {
     flex: 1;
     width: auto;
     min-width: 0;
+    min-height: 36px;
+  }
+  .btn {
+    min-height: 36px;
   }
   .hero { padding: 20px 16px; margin-bottom: 24px; }
   .hero h1 { font-size: 1.5rem; }
@@ -394,24 +433,26 @@ footer a { color: var(--accent); text-decoration: none; }
   th, td { padding: 8px 10px; font-size: 0.84rem; }
 }
 
+@media (max-width: 420px) {
+  .search-box {
+    flex: 1 1 100%;
+  }
+}
+
 /* Collapsible drawer menu groups */
 .nav-group { margin-bottom: 6px; }
-summary.nav-group-title {
-  list-style: none;
-  cursor: pointer;
+
+/* Footer */
+.footer {
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
   justify-content: space-between;
-  user-select: none;
-}
-summary.nav-group-title::-webkit-details-marker { display: none; }
-summary.nav-group-title::after {
-  content: "▸";
-  font-size: 0.75rem;
-  transition: transform 0.15s ease;
-}
-.nav-group[open] > summary.nav-group-title::after {
-  transform: rotate(90deg);
+  gap: 12px;
+  font-size: 0.84rem;
+  color: var(--muted);
 }
 
 /* Theme-aware eSewa logo */
