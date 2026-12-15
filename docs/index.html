@@ -3,12 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0e14" />
+  <link rel="canonical" href="https://esewa.maheshyadav.com.np/" />
+  <script>
+    (function () {
+      try {
+        var mode = localStorage.getItem('esewa-theme-mode') || 'system';
+        var theme = mode === 'system'
+          ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+          : mode;
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.setAttribute('data-theme-mode', mode);
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme',
+          matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      }
+    })();
+  </script>
   <title>Esewa.PaymentSdk — .NET Documentation (v1.0.0)</title>
   <link rel="icon" type="image/png" href="esewa-logo-dark.png" />
   <meta name="description" content="Official documentation for Esewa.PaymentSdk: modular, production-grade .NET SDK for eSewa Payment Gateway (ePay v2, Token, Mobile Intent, ASP.NET Core integration)." />
+  <meta property="og:title" content="Esewa.PaymentSdk for .NET" />
+  <meta property="og:description" content="Official ePay v2, mobile intent, partner token, and ASP.NET Core integration documentation." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://esewa.maheshyadav.com.np/" />
   <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="topbar">
     <a class="brand" href="#overview">
       <img class="logo-dark-theme" src="esewa-logo-light.png" alt="eSewa Logo" height="28" />
@@ -20,9 +42,22 @@
       </span>
     </a>
     <div class="topbar-actions">
-      <input id="tocSearch" class="search-box" type="search" placeholder="Filter sections..." aria-label="Filter documentation sections" />
-      <a class="btn" href="https://buymemomo.com/maheshdharhari" target="_blank" rel="noopener">🥟 Support</a>
-      <button id="themeToggle" class="btn" type="button" aria-label="Toggle theme" title="Toggle theme">☀️</button>
+      <button id="searchTrigger" class="search-trigger" type="button" aria-label="Search documentation">
+        <span>Search documentation</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+      <a class="icon-btn github-link" href="https://github.com/maheshdharhari/Esewa.PaymentSdk" target="_blank" rel="noopener" aria-label="View on GitHub" title="View on GitHub">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 2.69c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      </a>
+      <label class="theme-control">
+        <span class="sr-only">Appearance</span>
+        <select id="themeSelect" aria-label="Appearance">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+      <a class="support-link" href="https://buymemomo.com/maheshdharhari" target="_blank" rel="noopener">Support</a>
       <button id="menuToggle" class="btn menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
     </div>
   </header>
@@ -42,6 +77,7 @@
           <a class="nav-link" href="#packages">Packages &amp; Architecture</a>
           <a class="nav-link" href="#installation">Installation</a>
           <a class="nav-link" href="#quickstart">Quick Start</a>
+          <a class="nav-link" href="#sandbox">Sandbox Credentials</a>
         </div>
       </div>
 
@@ -78,15 +114,39 @@
       </div>
     </aside>
 
-    <main class="content">
+    <main class="content" id="main-content">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="#overview">Documentation</a>
+        <span aria-hidden="true">/</span>
+        <span id="breadcrumbCurrent">Overview &amp; Key Features</span>
+      </nav>
       <section class="hero" id="overview">
-        <h1>Esewa.PaymentSdk for .NET</h1>
-        <p>
-          A modular, production-grade .NET class library and ASP.NET Core SDK for integrating the
-          <strong>eSewa Payment Gateway</strong>—built strictly against official eSewa specifications with
-          timing-attack resistant HMAC-SHA256 cryptography, automated idempotency tracking, resilient HTTP retry policies,
-          and sensitive log sanitization.
-        </p>
+        <div class="hero-copy">
+          <span class="eyebrow">Official .NET SDK</span>
+          <h1>Accept eSewa payments in your .NET application</h1>
+          <p>
+            Integrate ePay v2, server-to-server verification, mobile intents, partner tokens,
+            and ASP.NET Core endpoints with a modular, production-ready SDK.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#quickstart">Get started</a>
+            <a class="button button-secondary" href="https://github.com/maheshdharhari/Esewa.PaymentSdk" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="framework-badges" aria-label="Supported frameworks">
+            <span>.NET 8</span>
+            <span>.NET 10</span>
+            <span>MIT licensed</span>
+          </div>
+        </div>
+        <div class="hero-preview" aria-label="Quick-start preview">
+          <div class="preview-header"><span>Program.cs</span><span>C#</span></div>
+          <pre><code>builder.Services
+  .AddEsewaPaymentSdk(builder.Configuration);
+
+app.MapEsewaPaymentEndpoints(
+  "/api/payment/esewa",
+  onPaymentVerified);</code></pre>
+        </div>
         <div class="grid-cards">
           <div class="card">
             <h4>ePay v2 Checkout &amp; Status</h4>
@@ -109,6 +169,13 @@
 
       <section id="packages">
         <h2>Packages</h2>
+        <p>Choose the full ASP.NET Core integration or add only the packages your application needs.</p>
+        <div class="package-grid">
+          <article class="package-card"><span class="package-icon">CORE</span><h3>Core</h3><p>Cryptography, configuration, exceptions, and idempotency.</p><code>Esewa.PaymentSdk.Core</code></article>
+          <article class="package-card"><span class="package-icon">EPAY</span><h3>ePay</h3><p>Checkout forms, callbacks, and server verification.</p><code>Esewa.PaymentSdk.EPay</code></article>
+          <article class="package-card"><span class="package-icon">INTENT</span><h3>Intent</h3><p>Native app deep links with web fallback.</p><code>Esewa.PaymentSdk.Intent</code></article>
+          <article class="package-card"><span class="package-icon">TOKEN</span><h3>Token</h3><p>Partner token inquiry and payment operations.</p><code>Esewa.PaymentSdk.Token</code></article>
+        </div>
         <div class="table-wrap">
           <table>
           <thead>
@@ -167,6 +234,7 @@ dotnet add package Esewa.PaymentSdk.Token</code></pre>
 
       <section id="quickstart">
         <h2>Quick Start &amp; Configuration</h2>
+        <div class="callout"><strong>Sandbox first:</strong> The built-in test credentials are for UAT only. Load production credentials from environment variables or a secret provider, and never commit them to source control.</div>
         <h3>1. Configuration (<code>appsettings.json</code>)</h3>
         <div class="code-wrap">
           <div class="code-header"><span>JSON — appsettings.json</span></div>
@@ -203,10 +271,33 @@ app.MapEsewaPaymentEndpoints("/api/payment/esewa", async (verification, httpCont
         string orderId = verification.TransactionUuid;
         string refId = verification.TransactionCode;
         // Fulfill order safely
+        return Results.Ok(new { orderId, refId, status = "PAID" });
     }
+
+    return Results.BadRequest(new { error = verification.ErrorMessage });
 });
 
 app.Run();</code></pre>
+        </div>
+      </section>
+
+      <section id="sandbox">
+        <h2>Sandbox Credentials</h2>
+        <p>Use these values only in UAT/testing environments.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Setting</th><th>Test Value</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Merchant / Product Code</td><td><code>EPAYTEST</code></td></tr>
+              <tr><td>Secret Key</td><td><code>8gBm/:&amp;EnhH.1/q</code></td></tr>
+              <tr><td>Sandbox eSewa ID</td><td><code>9806800001</code> through <code>9806800005</code></td></tr>
+              <tr><td>Password</td><td><code>Nepal@123</code></td></tr>
+              <tr><td>MPIN</td><td><code>1122</code></td></tr>
+              <tr><td>OTP / Token</td><td><code>123456</code></td></tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
@@ -224,8 +315,8 @@ app.Run();</code></pre>
     TransactionUuid = "ORD-1001"
 };
 
-EPayFormSubmission submission = ePayClient.BuildFormSubmission(request);
-// Render auto-submitting HTML form via EPayFormResult</code></pre>
+EPayFormSubmission submission = ePayClient.PreparePaymentForm(request);
+return new EPayFormResult(submission);</code></pre>
         </div>
       </section>
 
@@ -234,21 +325,64 @@ EPayFormSubmission submission = ePayClient.BuildFormSubmission(request);
         <p>Always confirm transaction completion server-to-server against eSewa's status check endpoint to prevent client-side tampering.</p>
         <div class="code-wrap">
           <div class="code-header"><span>C# — Status Verification</span></div>
-          <pre><code>EPayVerificationResult verification = await ePayClient.VerifyCallbackAsync(
-    encodedData,
-    expectedAmount,
-    cancellationToken);</code></pre>
+          <pre><code>EPayStatusResponse status = await ePayClient.CheckStatusAsync(
+    transactionUuid: "ORD-1001",
+    totalAmount: 100m,
+    cancellationToken: cancellationToken);
+
+if (status.IsSuccess)
+{
+    // The transaction is COMPLETE. Fulfill the order exactly once.
+}</code></pre>
+        </div>
+        <p>For a redirect callback, use the combined pipeline instead:</p>
+        <div class="code-wrap">
+          <div class="code-header"><span>C# — Callback Verification</span></div>
+          <pre><code>EPayVerificationResult verification =
+    await ePayClient.VerifyAndFinalizeAsync(encodedData, cancellationToken);
+
+if (verification.IsSuccess)
+{
+    // Signature, server status, and idempotency checks have passed.
+}</code></pre>
         </div>
       </section>
 
       <section id="intent">
         <h2>Mobile Deep Linking (Intent)</h2>
         <p><code>Esewa.PaymentSdk.Intent</code> provides <code>IEsewaIntentService</code> to generate <code>esewa://</code> and Android <code>intent://</code> deep links with automatic web fallback.</p>
+        <div class="code-wrap">
+          <div class="code-header"><span>C# — Intent &amp; Web Fallback</span></div>
+          <pre><code>EsewaIntentResult intent = intentService.CreateIntentPayment(new EPayPaymentRequest
+{
+    Amount = 250m,
+    TransactionUuid = $"MOB-{Guid.NewGuid():N}"[..18]
+});
+
+return Results.Ok(new
+{
+    deepLink = intent.DeepLinkUrl,
+    androidIntent = intent.AndroidIntentUrl,
+    webFallback = intent.WebFallbackSubmission.CheckoutUrl
+});</code></pre>
+        </div>
       </section>
 
       <section id="token">
         <h2>Partner Token Payments</h2>
         <p><code>Esewa.PaymentSdk.Token</code> provides <code>ITokenPaymentClient</code> for partner token inquiry and direct token payment execution.</p>
+        <div class="callout">Token APIs require merchant-issued credentials and are subject to eSewa onboarding and bilateral approval. Configure <code>TokenMerchantId</code> and <code>TokenMerchantPassword</code> through secure configuration.</div>
+        <div class="code-wrap">
+          <div class="code-header"><span>C# — Token Inquiry &amp; Payment</span></div>
+          <pre><code>TokenInquiryResponse inquiry =
+    await tokenClient.InquireAsync(requestId, cancellationToken);
+
+if (inquiry.IsSuccess)
+{
+    TokenPaymentResponse payment =
+        await tokenClient.ExecutePaymentAsync(paymentRequest, cancellationToken);
+}</code></pre>
+        </div>
       </section>
 
       <section id="aspnetcore">
@@ -301,7 +435,7 @@ EPayFormSubmission submission = ePayClient.BuildFormSubmission(request);
             <tr>
               <td><code>IEPayClient</code></td>
               <td><code>Esewa.PaymentSdk.EPay</code></td>
-              <td>ePay v2 form submission builder, callback decoder, and status verifier.</td>
+              <td>ePay v2 form builder, callback decoder, status checker, and combined verification pipeline.</td>
             </tr>
             <tr>
               <td><code>IEsewaIntentService</code></td>
@@ -332,28 +466,66 @@ EPayFormSubmission submission = ePayClient.BuildFormSubmission(request);
         <span>Esewa.PaymentSdk v1.0.0 Documentation</span>
         <span>&copy; 2026 Mahesh Kumar Yadav. All rights reserved.</span>
       </footer>
+      <nav class="page-nav" aria-label="Previous and next documentation sections">
+        <a id="previousPage" class="page-nav-link" href="#overview"><span>Previous</span><strong>Overview &amp; Key Features</strong></a>
+        <a id="nextPage" class="page-nav-link page-nav-next" href="#packages"><span>Next</span><strong>Packages &amp; Architecture</strong></a>
+      </nav>
     </main>
+
+    <aside class="toc" aria-label="On this page">
+      <div class="toc-inner">
+        <h2>On this page</h2>
+        <nav id="pageToc"></nav>
+        <a class="back-to-top" href="#overview">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+    </aside>
   </div>
+
+  <dialog id="searchDialog" class="search-dialog" aria-label="Search documentation">
+    <div class="search-dialog-header">
+      <label for="searchInput">Search documentation</label>
+      <button id="searchClose" type="button" aria-label="Close search">Esc</button>
+    </div>
+    <div class="search-input-wrap">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m14.2 13 4.1 4.1-1.2 1.2-4.1-4.1a7 7 0 1 1 1.2-1.2ZM8.5 13.5a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z"/></svg>
+      <input id="searchInput" type="search" autocomplete="off" placeholder="Search pages, APIs, and examples..." />
+    </div>
+    <div id="searchResults" class="search-results" role="listbox" aria-label="Search results"></div>
+  </dialog>
 
   <script>
     (function () {
       const root = document.documentElement;
-      const themeToggle = document.getElementById('themeToggle');
+      const themeSelect = document.getElementById('themeSelect');
       const menuToggle = document.getElementById('menuToggle');
       const sidebar = document.getElementById('sidebar');
-      const tocSearch = document.getElementById('tocSearch');
       const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+      const systemMedia = matchMedia('(prefers-color-scheme: light)');
 
-      // Theme persistence
-      const savedTheme = localStorage.getItem('esewa-docs-theme') || 'dark';
-      root.setAttribute('data-theme', savedTheme);
-      themeToggle.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+      function effectiveTheme(mode) {
+        return mode === 'system' ? (systemMedia.matches ? 'light' : 'dark') : mode;
+      }
 
-      themeToggle.addEventListener('click', () => {
-        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        root.setAttribute('data-theme', next);
-        localStorage.setItem('esewa-docs-theme', next);
-        themeToggle.textContent = next === 'dark' ? '☀️' : '🌙';
+      function applyTheme(mode, persist) {
+        const theme = effectiveTheme(mode);
+        root.setAttribute('data-theme', theme);
+        root.setAttribute('data-theme-mode', mode);
+        themeSelect.value = mode;
+        if (persist) {
+          try { localStorage.setItem('esewa-theme-mode', mode); } catch (_) {}
+        }
+        document.querySelector('meta[name="theme-color"]')?.setAttribute(
+          'content',
+          theme === 'dark' ? '#0b0e14' : '#f8fafc'
+        );
+      }
+
+      let themeMode = 'system';
+      try { themeMode = localStorage.getItem('esewa-theme-mode') || 'system'; } catch (_) {}
+      applyTheme(themeMode, false);
+      themeSelect.addEventListener('change', (event) => applyTheme(event.target.value, true));
+      systemMedia.addEventListener?.('change', () => {
+        if (root.getAttribute('data-theme-mode') === 'system') applyTheme('system', false);
       });
 
       // Mobile menu toggle
@@ -394,14 +566,6 @@ EPayFormSubmission submission = ePayClient.BuildFormSubmission(request);
         });
       });
 
-      // Filter sidebar links
-      tocSearch.addEventListener('input', (e) => {
-        const q = e.target.value.trim().toLowerCase();
-        navLinks.forEach((link) => {
-          link.style.display = link.textContent.toLowerCase().includes(q) ? '' : 'none';
-        });
-      });
-
       // Active link on click
       navLinks.forEach((link) => {
         link.addEventListener('click', () => {
@@ -423,12 +587,184 @@ EPayFormSubmission submission = ePayClient.BuildFormSubmission(request);
         btn.textContent = 'Copy';
         btn.addEventListener('click', async () => {
           const code = pre.querySelector('code')?.innerText || pre.innerText;
-          await navigator.clipboard.writeText(code);
-          btn.textContent = 'Copied!';
+          try {
+            await navigator.clipboard.writeText(code);
+            btn.textContent = 'Copied!';
+          } catch (_) {
+            const textarea = document.createElement('textarea');
+            textarea.value = code;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            textarea.remove();
+            btn.textContent = 'Copied!';
+          }
           setTimeout(() => (btn.textContent = 'Copy'), 1500);
         });
         header.appendChild(btn);
       });
+
+      // Right-side table of contents
+      const toc = document.getElementById('pageToc');
+      const tocTargets = Array.from(document.querySelectorAll('main section[id] h2, main section[id] h3'));
+      tocTargets.forEach((heading) => {
+        if (!heading.id) {
+          heading.id = heading.textContent.trim()
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-|-$/g, '');
+        }
+        const link = document.createElement('a');
+        link.href = `#${heading.id}`;
+        link.textContent = heading.textContent;
+        link.className = heading.tagName === 'H3' ? 'toc-link toc-link-level-3' : 'toc-link';
+        toc.appendChild(link);
+      });
+
+      const sections = Array.from(document.querySelectorAll('main section[id]'));
+      const tocLinks = Array.from(document.querySelectorAll('.toc-link'));
+      const breadcrumbCurrent = document.getElementById('breadcrumbCurrent');
+      const previousPage = document.getElementById('previousPage');
+      const nextPage = document.getElementById('nextPage');
+
+      function setActiveSection(sectionId) {
+        const activeNav = navLinks.find((link) => link.getAttribute('href') === `#${sectionId}`);
+        navLinks.forEach((link) => link.classList.toggle('active', link === activeNav));
+        if (activeNav) {
+          breadcrumbCurrent.textContent = activeNav.textContent;
+          activeNav.closest('.nav-group')?.querySelector('.nav-group-title')
+            ?.setAttribute('aria-expanded', 'true');
+          activeNav.closest('.nav-group')?.querySelector('.nav-group-links')
+            ?.classList.remove('collapsed');
+
+          const index = navLinks.indexOf(activeNav);
+          if (index > 0) {
+            previousPage.href = navLinks[index - 1].getAttribute('href');
+            previousPage.querySelector('strong').textContent = navLinks[index - 1].textContent;
+          } else {
+            previousPage.style.visibility = 'hidden';
+          }
+          if (index >= 0 && index < navLinks.length - 1) {
+            nextPage.href = navLinks[index + 1].getAttribute('href');
+            nextPage.querySelector('strong').textContent = navLinks[index + 1].textContent;
+            nextPage.style.visibility = 'visible';
+          } else {
+            nextPage.style.visibility = 'hidden';
+          }
+        }
+      }
+
+      const sectionObserver = new IntersectionObserver((entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActiveSection(visible.target.id);
+      }, { rootMargin: '-15% 0px -70%', threshold: [0, 0.25, 0.5] });
+      sections.forEach((section) => sectionObserver.observe(section));
+
+      const headingObserver = new IntersectionObserver((entries) => {
+        const visible = entries.find((entry) => entry.isIntersecting);
+        if (!visible) return;
+        tocLinks.forEach((link) =>
+          link.classList.toggle('active', link.getAttribute('href') === `#${visible.target.id}`)
+        );
+      }, { rootMargin: '-20% 0px -65%', threshold: 0 });
+      tocTargets.forEach((heading) => headingObserver.observe(heading));
+
+      // Search dialog
+      const searchDialog = document.getElementById('searchDialog');
+      const searchTrigger = document.getElementById('searchTrigger');
+      const searchInput = document.getElementById('searchInput');
+      const searchResults = document.getElementById('searchResults');
+      const searchClose = document.getElementById('searchClose');
+      const searchIndex = sections.map((section) => {
+        const heading = section.querySelector('h1, h2');
+        return {
+          title: heading ? heading.textContent.trim() : section.id,
+          id: section.id,
+          text: section.textContent.replace(/\s+/g, ' ').trim(),
+          description: section.querySelector('p')?.textContent.trim().slice(0, 180) || ''
+        };
+      });
+
+      function escapeHtml(value) {
+        const node = document.createElement('span');
+        node.textContent = value;
+        return node.innerHTML;
+      }
+
+      function highlight(value, query) {
+        if (!query) return escapeHtml(value);
+        const escaped = escapeHtml(value);
+        const re = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+        return escaped.replace(re, '<mark>$1</mark>');
+      }
+
+      function renderResults(query) {
+        const normalized = query.trim().toLowerCase();
+        if (!normalized) {
+          searchResults.innerHTML = '<div class="search-empty"><strong>Start typing to search</strong><span>Search section titles, APIs, packages, and configuration.</span></div>';
+          return;
+        }
+        const terms = normalized.split(/\s+/);
+        const matches = searchIndex
+          .filter((item) => terms.every((term) => item.text.toLowerCase().includes(term)))
+          .slice(0, 8);
+        if (!matches.length) {
+          searchResults.innerHTML = '<div class="search-empty"><strong>No results found</strong><span>Try an API name such as “IEPayClient” or “SecretKey”.</span></div>';
+          return;
+        }
+        searchResults.innerHTML = matches.map((item) => `
+          <button class="search-result" type="button" role="option" data-target="#${item.id}">
+            <strong>${highlight(item.title, normalized)}</strong>
+            <span>${highlight(item.description, normalized)}</span>
+          </button>
+        `).join('');
+      }
+
+      function openSearch() {
+        if (typeof searchDialog.showModal === 'function') searchDialog.showModal();
+        else searchDialog.setAttribute('open', '');
+        searchInput.value = '';
+        renderResults('');
+        requestAnimationFrame(() => searchInput.focus());
+      }
+
+      function closeSearch() {
+        if (typeof searchDialog.close === 'function') searchDialog.close();
+        else searchDialog.removeAttribute('open');
+      }
+
+      searchTrigger.addEventListener('click', openSearch);
+      searchClose.addEventListener('click', closeSearch);
+      searchInput.addEventListener('input', (event) => renderResults(event.target.value));
+      searchResults.addEventListener('click', (event) => {
+        const result = event.target.closest('.search-result');
+        if (!result) return;
+        closeSearch();
+        document.querySelector(result.dataset.target)?.scrollIntoView({ behavior: 'smooth' });
+      });
+      searchDialog.addEventListener('click', (event) => {
+        if (event.target === searchDialog) closeSearch();
+      });
+      document.addEventListener('keydown', (event) => {
+        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+          event.preventDefault();
+          openSearch();
+        }
+      });
+
+      // Copyable section links
+      tocTargets.forEach((heading) => {
+        heading.classList.add('copyable-heading');
+        heading.addEventListener('click', () => {
+          history.replaceState(null, '', `#${heading.id}`);
+        });
+      });
+
+      setActiveSection(location.hash.slice(1) || 'overview');
     })();
   </script>
 </body>
