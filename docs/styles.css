@@ -593,22 +593,6 @@ mark { background: var(--accent-soft); color: var(--accent); border-radius: 3px;
   color: var(--muted);
   font-size: 0.78rem;
 }
-.page-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
-.page-nav-link {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  background: var(--surface);
-  padding: 11px 13px;
-  text-decoration: none;
-}
-.page-nav-link span { color: var(--muted); font-size: 0.72rem; }
-.page-nav-link strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.82rem; margin-top: 2px; }
-.page-nav-next { text-align: right; }
-.page-nav-link:hover { border-color: var(--border-strong); }
-
 .logo-light-theme { display: none; }
 .logo-dark-theme { display: inline-block; }
 html[data-theme="light"] .logo-light-theme { display: inline-block; }
@@ -676,8 +660,6 @@ html[data-theme="light"] .logo-dark-theme { display: none; }
   h2 { font-size: 1.32rem; }
   pre { font-size: 0.76rem; padding: 13px; }
   th, td { padding: 8px 10px; }
-  .page-nav { grid-template-columns: 1fr; }
-  .page-nav-next { text-align: left; }
   .footer { flex-direction: column; }
 }
 

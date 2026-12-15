@@ -532,10 +532,6 @@ if (inquiry.IsSuccess)
         <span>Esewa.PaymentSdk v1.0.0 Documentation</span>
         <span>&copy; 2026 Mahesh Kumar Yadav. All rights reserved.</span>
       </footer>
-      <nav class="page-nav" aria-label="Previous and next documentation sections">
-        <a id="previousPage" class="page-nav-link" href="#overview"><span>Previous</span><strong>Overview &amp; Key Features</strong></a>
-        <a id="nextPage" class="page-nav-link page-nav-next" href="#packages"><span>Next</span><strong>Packages &amp; Architecture</strong></a>
-      </nav>
     </main>
 
     <aside class="toc" aria-label="On this page">
@@ -692,8 +688,6 @@ if (inquiry.IsSuccess)
       const sections = Array.from(document.querySelectorAll('main section[id]'));
       const tocLinks = Array.from(document.querySelectorAll('.toc-link'));
       const breadcrumbCurrent = document.getElementById('breadcrumbCurrent');
-      const previousPage = document.getElementById('previousPage');
-      const nextPage = document.getElementById('nextPage');
 
       function setActiveSection(sectionId) {
         const activeNav = navLinks.find((link) => link.getAttribute('href') === `#${sectionId}`);
@@ -742,21 +736,6 @@ if (inquiry.IsSuccess)
             ?.setAttribute('aria-expanded', 'true');
           activeNav.closest('.nav-group')?.querySelector('.nav-group-links')
             ?.classList.remove('collapsed');
-
-          const index = navLinks.indexOf(activeNav);
-          if (index > 0) {
-            previousPage.href = navLinks[index - 1].getAttribute('href');
-            previousPage.querySelector('strong').textContent = navLinks[index - 1].textContent;
-          } else {
-            previousPage.style.visibility = 'hidden';
-          }
-          if (index >= 0 && index < navLinks.length - 1) {
-            nextPage.href = navLinks[index + 1].getAttribute('href');
-            nextPage.querySelector('strong').textContent = navLinks[index + 1].textContent;
-            nextPage.style.visibility = 'visible';
-          } else {
-            nextPage.style.visibility = 'hidden';
-          }
         }
       }
 
