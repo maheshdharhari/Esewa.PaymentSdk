@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0b0e14" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="author" content="Mahesh Kumar Yadav" />
+  <meta name="application-name" content="Esewa.PaymentSdk Documentation" />
+  <meta name="keywords" content="Esewa Payment SDK, eSewa .NET SDK, ePay v2, ASP.NET Core payment integration, server-to-server verification, mobile intent, partner token payment" />
+  <meta name="format-detection" content="telephone=no" />
   <link rel="canonical" href="https://esewa.maheshyadav.com.np/" />
   <script>
     (function () {
@@ -22,12 +28,72 @@
   </script>
   <title>Esewa.PaymentSdk — .NET Documentation (v1.0.0)</title>
   <link rel="icon" type="image/png" href="esewa-logo-dark.png" />
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
   <meta name="description" content="Official documentation for Esewa.PaymentSdk: modular, production-grade .NET SDK for eSewa Payment Gateway (ePay v2, Token, Mobile Intent, ASP.NET Core integration)." />
   <meta property="og:title" content="Esewa.PaymentSdk for .NET" />
   <meta property="og:description" content="Official ePay v2, mobile intent, partner token, and ASP.NET Core integration documentation." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://esewa.maheshyadav.com.np/" />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <meta property="og:site_name" content="Esewa.PaymentSdk Documentation" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://esewa.maheshyadav.com.np/esewa-logo-dark.png" />
+  <meta property="og:image:alt" content="Esewa.PaymentSdk documentation" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Esewa.PaymentSdk for .NET" />
+  <meta name="twitter:description" content="Official ePay v2, mobile intent, partner token, and ASP.NET Core SDK documentation." />
+  <meta name="twitter:image" content="https://esewa.maheshyadav.com.np/esewa-logo-dark.png" />
+  <link rel="stylesheet" href="styles.css?v=3" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://esewa.maheshyadav.com.np/#software",
+        "name": "Esewa.PaymentSdk",
+        "description": "A modular .NET SDK for eSewa ePay v2, server-to-server verification, mobile intent, partner token, and ASP.NET Core integrations.",
+        "codeRepository": "https://github.com/maheshdharhari/Esewa.PaymentSdk",
+        "programmingLanguage": ["C#", ".NET"],
+        "runtimePlatform": ".NET 8 and .NET 10",
+        "license": "https://github.com/maheshdharhari/Esewa.PaymentSdk/blob/main/LICENSE",
+        "author": {
+          "@type": "Person",
+          "name": "Mahesh Kumar Yadav"
+        },
+        "version": "1.0.0"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://esewa.maheshyadav.com.np/#website",
+        "url": "https://esewa.maheshyadav.com.np/",
+        "name": "Esewa.PaymentSdk Documentation",
+        "description": "Official documentation for the Esewa.PaymentSdk for .NET.",
+        "inLanguage": "en",
+        "publisher": {
+          "@id": "https://esewa.maheshyadav.com.np/#software"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://esewa.maheshyadav.com.np/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Documentation",
+            "item": "https://esewa.maheshyadav.com.np/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Overview",
+            "item": "https://esewa.maheshyadav.com.np/#overview"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -634,6 +700,44 @@ if (inquiry.IsSuccess)
         navLinks.forEach((link) => link.classList.toggle('active', link === activeNav));
         if (activeNav) {
           breadcrumbCurrent.textContent = activeNav.textContent;
+          const sectionHeading = document.getElementById(sectionId)?.querySelector('h1, h2');
+          const sectionDescription = document.getElementById(sectionId)?.querySelector('p');
+          if (sectionId !== 'overview') {
+            const pageTitle = sectionHeading?.textContent.trim() || activeNav.textContent;
+            document.title = `${pageTitle} — Esewa.PaymentSdk Documentation`;
+            if (sectionDescription) {
+              document.querySelector('meta[name="description"]')?.setAttribute(
+                'content',
+                sectionDescription.textContent.trim().replace(/\s+/g, ' ').slice(0, 160)
+              );
+              document.querySelector('meta[property="og:title"]')?.setAttribute('content', pageTitle);
+              document.querySelector('meta[property="og:description"]')?.setAttribute(
+                'content',
+                sectionDescription.textContent.trim().replace(/\s+/g, ' ').slice(0, 160)
+              );
+              document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', pageTitle);
+              document.querySelector('meta[name="twitter:description"]')?.setAttribute(
+                'content',
+                sectionDescription.textContent.trim().replace(/\s+/g, ' ').slice(0, 160)
+              );
+            }
+          } else {
+            document.title = 'Esewa.PaymentSdk — .NET Documentation (v1.0.0)';
+            document.querySelector('meta[name="description"]')?.setAttribute(
+              'content',
+              'Official documentation for Esewa.PaymentSdk: modular, production-grade .NET SDK for eSewa Payment Gateway (ePay v2, Token, Mobile Intent, ASP.NET Core integration).'
+            );
+            document.querySelector('meta[property="og:title"]')?.setAttribute('content', 'Esewa.PaymentSdk for .NET');
+            document.querySelector('meta[property="og:description"]')?.setAttribute(
+              'content',
+              'Official ePay v2, mobile intent, partner token, and ASP.NET Core integration documentation.'
+            );
+            document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', 'Esewa.PaymentSdk for .NET');
+            document.querySelector('meta[name="twitter:description"]')?.setAttribute(
+              'content',
+              'Official ePay v2, mobile intent, partner token, and ASP.NET Core SDK documentation.'
+            );
+          }
           activeNav.closest('.nav-group')?.querySelector('.nav-group-title')
             ?.setAttribute('aria-expanded', 'true');
           activeNav.closest('.nav-group')?.querySelector('.nav-group-links')
@@ -765,6 +869,9 @@ if (inquiry.IsSuccess)
       });
 
       setActiveSection(location.hash.slice(1) || 'overview');
+      window.addEventListener('hashchange', () => {
+        setActiveSection(location.hash.slice(1) || 'overview');
+      });
     })();
   </script>
 </body>

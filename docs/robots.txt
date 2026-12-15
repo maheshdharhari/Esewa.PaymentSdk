@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://esewa.maheshyadav.com.np/sitemap.xml
