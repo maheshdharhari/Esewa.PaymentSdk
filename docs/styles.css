@@ -619,6 +619,7 @@ html[data-theme="light"] .logo-dark-theme { display: none; }
   .search-trigger { gap: 0; padding: 0; }
   .menu-toggle { display: inline-flex; width: 36px; font-size: 0; }
   .menu-toggle::before { content: "☰"; font-size: 1rem; }
+  .menu-toggle[aria-expanded="true"]::before { content: "×"; }
   .layout { grid-template-columns: minmax(0, 760px); padding: 18px 16px 52px; }
   .sidebar {
     display: none;
